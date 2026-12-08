@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SIGIZI – Sistem Informasi Gizi</title>
+<meta name="claude:search" content="SIGIZI adalah prototipe sistem informasi web untuk program Makan Bergizi Gratis (MBG). Siswa, sekolah, dan petugas SPPG dapat login, mengelola data penerima, menu makanan, laporan masalah, dan tracking pengiriman. Tampilan dashboard hijau dengan sidebar, kartu statistik, tabel, dan badge status.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#16a34a;--gd:#14532d;--gl:#dcfce7;--bg:#f4f6f5;--c:#fff;--t:#1f2937;--m:#6b7280;--b:#e5e7eb;--r:#dc2626;--y:#d97706;--bl:#2563eb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1512;--c:#18211c;--t:#e5e7eb;--m:#9ca3af;--b:#2b3a31;--gl:#14532d;--gd:#86efac;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1512;--c:#18211c;--t:#e5e7eb;--m:#9ca3af;--b:#2b3a31;--gl:#14532d;--gd:#86efac;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t)}
+h1,h2,h3{margin:0 0 .5rem}a{color:var(--g)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(.92)}.btn.g{background:transparent;color:var(--t);border:1px solid var(--b)}.btn.d{background:var(--r)}.btn.s{padding:.25rem .6rem;font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:.8rem 5%;background:var(--c);border-bottom:1px solid var(--b)}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:20px;color:var(--gd);cursor:pointer}.logo i{background:var(--g);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-style:normal}
+.hero{padding:4rem 5%;text-align:center;background:linear-gradient(135deg,var(--gl),var(--c))}.hero h1{font-size:clamp(28px,5vw,46px);color:var(--gd)}.hero p{max-width:640px;margin:.5rem auto 1.5rem;color:var(--m)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pad{padding:2rem 5%}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:1.1rem}
+.stat b{font-size:28px;display:block;color:var(--gd)}.stat span{color:var(--m);font-size:13px}
+.auth{max-width:440px;margin:2rem auto;padding:0 1rem}
+label{display:block;margin-bottom:.8rem;font-weight:600;font-size:14px}input,select,textarea{width:100%;padding:.55rem .7rem;margin-top:.25rem;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}textarea{min-height:80px}
+.er{display:block;color:var(--r);font-weight:400;min-height:0}
+.app{display:flex;min-height:100vh}.side{width:240px;background:var(--gd);color:#fff;padding:1rem;flex:none;display:flex;flex-direction:column;gap:.25rem}
+.side .logo{color:#fff;margin-bottom:1rem}.side a{color:#d1fae5;text-decoration:none;padding:.6rem .8rem;border-radius:8px;cursor:pointer;display:block}.side a:hover,.side a.on{background:rgba(255,255,255,.15);color:#fff}
+.main{flex:1;min-width:0;padding:1.2rem 1.5rem}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:.5rem;flex-wrap:wrap}
+.burger{display:none}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--b);font-size:14px;white-space:nowrap}td.w{white-space:normal;min-width:180px}th{color:var(--m);font-size:12px;text-transform:uppercase}
+.bd{padding:.15rem .6rem;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;display:inline-block}
+.b-y{background:#fef3c7;color:#92400e}.b-g{background:#dcfce7;color:#166534}.b-r{background:#fee2e2;color:#991b1b}.b-b{background:#dbeafe;color:#1e40af}.b-n{background:#e5e7eb;color:#374151}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:1rem;z-index:50;overflow:auto}.mb{background:var(--c);border-radius:12px;padding:1.3rem;width:100%;max-width:480px;max-height:92vh;overflow:auto}.ac{display:flex;gap:.5rem;justify-content:flex-end}
+#toast{position:fixed;right:1rem;bottom:1rem;z-index:99;display:flex;flex-direction:column;gap:.5rem}.tt{padding:.7rem 1rem;border-radius:8px;color:#fff;background:var(--g);box-shadow:0 4px 12px rgba(0,0,0,.2)}.tt.err{background:var(--r)}
+.mi{height:120px;border-radius:8px;background:var(--gl);display:grid;place-items:center;font-size:48px;margin-bottom:.6rem;overflow:hidden}.mi img{width:100%;height:100%;object-fit:cover}
+.demo{font-size:13px;color:var(--m);background:var(--gl);padding:.6rem;border-radius:8px}.demo a{cursor:pointer}.row{display:flex;gap:.4rem;flex-wrap:wrap}
+@media(max-width:800px){.side{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:.2s;z-index:40;padding-top:calc(1rem + env(safe-area-inset-top,0px))}.side.open{transform:none}.burger{display:inline-block}.main{padding:1rem}}
+@media print{.side,.burger{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const K='sigizi_db',SK='sigizi_sess';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const today=()=>addD(0);
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const DS=['Menunggu Pengiriman','Sedang Dikirim','Dalam Perjalanan','Telah Diterima'];
+const RS=['Menunggu','Sedang Diproses','Selesai'];
+const KAT=['Kualitas makanan','Keterlambatan pengiriman','Jumlah porsi kurang','Kebersihan kemasan','Lainnya'];
+let mem=null;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return k==K?mem:null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){if(k==K)mem=v}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function seed(){
+ const d={users:[
+  {id:'u1',nama:'Budi Santoso',email:'siswa@sigizi.id',password:'siswa123',role:'siswa',schoolId:'s1',nisn:'0051234501'},
+  {id:'u2',nama:'Ibu Rina Kusuma',email:'sekolah@sigizi.id',password:'sekolah123',role:'sekolah',schoolId:'s1'},
+  {id:'u3',nama:'Petugas Dedi',email:'sppg@sigizi.id',password:'sppg123',role:'sppg'}],
+  schools:[{id:'s1',nama:'SDN 1 Cibeunying',npsn:'20219001',alamat:'Jl. Cibeunying Kaler No. 12, Bandung'},
+   {id:'s2',nama:'SDN 3 Lembang',npsn:'20219002',alamat:'Jl. Raya Lembang No. 45, Bandung Barat'},
+   {id:'s3',nama:'SMPN 5 Bandung',npsn:'20219003',alamat:'Jl. Belitung No. 8, Bandung'}],
+  recipients:[
+   ['s1','Aisyah Putri','0051234502','4A','disetujui',''],['s1','Budi Santoso','0051234501','4A','disetujui',''],
+   ['s1','Citra Lestari','0051234503','4B','menunggu',''],['s1','Dimas Pratama','0051234504','5A','ditolak','NISN tidak sesuai data Dapodik'],
+   ['s1','Eka Wulandari','0051234505','5B','draft',''],['s2','Fajar Nugraha','0061234501','3A','menunggu',''],
+   ['s2','Gita Anjani','0061234502','3A','disetujui',''],['s3','Hana Safira','0071234501','7A','menunggu','']
+  ].map(r=>({id:uid(),schoolId:r[0],nama:r[1],nisn:r[2],kelas:r[3],status:r[4],alasan:r[5]})),
+  menus:[[0,'Nasi, Ayam Panggang & Sayur Bayam','Nasi putih, ayam panggang bumbu kecap, tumis bayam, buah pisang, dan susu UHT.','🍗'],
+   [1,'Nasi, Ikan Goreng & Capcay','Nasi putih, ikan nila goreng, capcay sayuran, semangka.','🐟'],
+   [2,'Nasi, Telur Balado & Sup Sayur','Nasi putih, telur balado, sup sayur wortel kentang, jeruk.','🥚'],
+   [-1,'Nasi, Tempe Orek & Sayur Lodeh','Nasi putih, tempe orek, sayur lodeh, pepaya.','🍛']].map(m=>({id:uid(),tanggal:addD(m[0]),nama:m[1],deskripsi:m[2],foto:m[3]})),
+  reports:[{id:uid(),schoolId:'s1',kategori:'Keterlambatan pengiriman',judul:'Makanan tiba terlambat 1 jam',deskripsi:'Pengiriman kemarin tiba pukul 11.30, melewati jam istirahat.',tanggal:addD(-1),foto:'',status:'Sedang Diproses',tanggapan:'Kami sedang berkoordinasi dengan tim distribusi.'},
+   {id:uid(),schoolId:'s2',kategori:'Jumlah porsi kurang',judul:'Porsi kurang 10 kotak',deskripsi:'Jumlah kotak yang diterima 10 lebih sedikit dari data.',tanggal:addD(-2),foto:'',status:'Menunggu',tanggapan:''}],
+  deliveries:[{id:uid(),tanggal:today(),schoolId:'s1',status:'Dalam Perjalanan',waktu:'09:45'},{id:uid(),tanggal:today(),schoolId:'s2',status:'Sedang Dikirim',waktu:'09:20'},
+   {id:uid(),tanggal:today(),schoolId:'s3',status:'Menunggu Pengiriman',waktu:'-'},{id:uid(),tanggal:addD(-1),schoolId:'s1',status:'Telah Diterima',waktu:'11:30'}]};
+ return d}
+let DB;try{DB=JSON.parse(ls.get(K)||'null')}catch(e){DB=null}
+if(!DB){DB=seed();ls.set(K,JSON.stringify(DB))}
+const save=()=>ls.set(K,JSON.stringify(DB));
+const sess=()=>{const i=ls.get(SK);return DB.users.find(u=>u.id==i)};
+const sch=id=>DB.schools.find(s=>s.id==id)||{nama:'-'};
+const toast=(m,t)=>{const e=document.createElement('div');e.className='tt '+(t||'');e.textContent=m;$('#toast').append(e);setTimeout(()=>e.remove(),3200)};
+const closeM=()=>$('#modal').innerHTML='';
+const bc={Menunggu:'y',menunggu:'y',draft:'n','Sedang Diproses':'b',Selesai:'g',disetujui:'g',ditolak:'r','Menunggu Pengiriman':'n','Sedang Dikirim':'y','Dalam Perjalanan':'b','Telah Diterima':'g'};
+const lb={menunggu:'Menunggu Verifikasi',disetujui:'Disetujui',ditolak:'Ditolak',draft:'Draft'};
+const bdg=s=>`<span class="bd b-${bc[s]||'n'}">${esc(lb[s]||s)}</span>`;
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.join(''):`<tr><td colspan="${h.length}" style="text-align:center;color:var(--m)">Belum ada data</td></tr>`}</table></div>`;
+const stat=(l,v,i)=>`<div class="card stat"><span>${i} ${l}</span><b>${v}</b></div>`;
+const opts=a=>a.map(x=>[x,x]);
+
+function confirmM(msg,fn){$('#modal').innerHTML=`<div class="ov"><div class="mb"><h3>Konfirmasi</h3><p>${esc(msg)}</p><div class="ac"><button class="btn g" onclick="closeM()">Batal</button><button class="btn d" id="cy">Ya, lanjutkan</button></div></div></div>`;$('#cy').onclick=()=>{closeM();fn()}}
+function formM(title,fields,v,onSave){
+ $('#modal').innerHTML=`<div class="ov"><form class="mb" id="f" novalidate><h3>${title}</h3>${fields.map(f=>`<label>${f.l}${f.req?' *':''}${f.t=='select'?`<select name="${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}"${o[0]==v[f.k]?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`:f.t=='textarea'?`<textarea name="${f.k}">${esc(v[f.k])}</textarea>`:f.t=='file'?`<input name="${f.k}" type="file" accept="image/*">`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(v[f.k])}">`}<small class="er"></small></label>`).join('')}<div class="ac"><button type="button" class="btn g" onclick="closeM()">Batal</button><button class="btn">Simpan</button></div></form></div>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();const F=new FormData(e.target),o={};let ok=true;const ls_=[...e.target.querySelectorAll('.er')];
+  for(let i=0;i<fields.length;i++){const f=fields[i];let x=F.get(f.k),er='';
+   if(f.t=='file'){if(x&&x.size){if(x.size>300000)er='Ukuran foto maksimal 300 KB';else x=await new Promise(r=>{const R=new FileReader();R.onload=()=>r(R.result);R.readAsDataURL(x)})}else x=v[f.k]||''}
+   else{x=String(x||'').trim();if(f.req&&!x)er='Wajib diisi';else if(x&&f.re&&!f.re.test(x))er=f.m}
+   ls_[i].textContent=er;if(er)ok=false;o[f.k]=x}
+  if(ok){closeM();onSave(o)}}}
+
+/* ---------- Public pages ---------- */
+const topbar=()=>`<div class="top"><div class="logo" onclick="go('beranda')"><i>🥗</i>SIGIZI</div><div class="row"><button class="btn g" onclick="go('login')">Masuk</button><button class="btn" onclick="go('daftar')">Daftar</button></div></div>`;
+function pBeranda(){return topbar()+`<div class="hero"><h1>Sistem Informasi Gizi (SIGIZI)</h1><p>Platform terpadu yang menghubungkan siswa, sekolah, dan petugas SPPG untuk mendukung pengelolaan program Makan Bergizi Gratis secara transparan dan efisien.</p><div class="row" style="justify-content:center"><button class="btn" onclick="go('login')">Masuk</button><button class="btn g" onclick="go('daftar')">Registrasi</button></div></div>
+<div class="pad"><h2>Tentang Program MBG</h2><p style="color:var(--m);max-width:700px">Makan Bergizi Gratis (MBG) bertujuan meningkatkan asupan gizi anak sekolah agar sehat, cerdas, dan siap belajar.</p><div class="grid">
+${[['👩‍🎓','Siswa','Lihat menu harian dan status pengiriman makanan.'],['🏫','Sekolah','Kelola data penerima, laporkan masalah, dan pantau pengiriman.'],['👨‍🍳','Petugas SPPG','Verifikasi data, atur menu, tindak lanjuti laporan, dan perbarui pengiriman.']].map(c=>`<div class="card"><div style="font-size:32px">${c[0]}</div><h3>${c[1]}</h3><p style="color:var(--m);margin:0">${c[2]}</p></div>`).join('')}</div></div>`}
+function pLogin(){return topbar()+`<div class="auth"><div class="card"><h2>Masuk ke SIGIZI</h2><form id="lf" novalidate><label>Email atau username<input name="u" autocomplete="username"><small class="er"></small></label><label>Password<input name="p" type="password" autocomplete="current-password"><small class="er"></small></label><button class="btn" style="width:100%">Masuk</button></form><p>Belum punya akun? <a href="#daftar">Registrasi</a></p><div class="demo">Akun demo (klik untuk mengisi):<br><a onclick="fill('siswa@sigizi.id','siswa123')">Siswa</a> · <a onclick="fill('sekolah@sigizi.id','sekolah123')">Sekolah</a> · <a onclick="fill('sppg@sigizi.id','sppg123')">Petugas SPPG</a></div></div></div>`}
+const fill=(u,p)=>{const f=$('#lf');f.u.value=u;f.p.value=p};
+function bindLogin(){const f=$('#lf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const u=f.u.value.trim().toLowerCase(),p=f.p.value,er=f.querySelectorAll('.er');er[0].textContent=u?'':'Wajib diisi';er[1].textContent=p?'':'Wajib diisi';if(!u||!p)return;
+ const a=DB.users.find(x=>(x.email.toLowerCase()==u||x.email.split('@')[0].toLowerCase()==u)&&x.password==p);if(!a)return toast('Email/username atau password salah','err');ls.set(SK,a.id);toast('Selamat datang, '+a.nama);go('dashboard')}}
+function pDaftar(){return topbar()+`<div class="auth"><div class="card"><h2>Registrasi Akun</h2><form id="rf" novalidate>
+<label>Nama lengkap<input name="nama"><small class="er"></small></label><label>Email<input name="email" type="email"><small class="er"></small></label><label>Password (min. 6 karakter)<input name="password" type="password"><small class="er"></small></label>
+<label>Daftar sebagai<select name="role" id="rr"><option value="siswa">Siswa</option><option value="sekolah">Sekolah</option><option value="sppg">Petugas SPPG</option></select></label><div id="ex"></div><button class="btn" style="width:100%">Daftar</button></form><p>Sudah punya akun? <a href="#login">Masuk</a></p></div></div>`}
+function bindDaftar(){const f=$('#rf');if(!f)return;const ex=()=>{const r=f.role.value;$('#ex').innerHTML=r=='sekolah'?`<label>Nama sekolah<input name="sn"><small class="er"></small></label><label>NPSN (8 digit)<input name="npsn"><small class="er"></small></label><label>Alamat sekolah<textarea name="al"></textarea><small class="er"></small></label>`:r=='siswa'?`<label>Sekolah<select name="sid">${DB.schools.map(s=>`<option value="${s.id}">${esc(s.nama)}</option>`).join('')}</select></label><label>NISN (10 digit)<input name="nisn"><small class="er"></small></label>`:''};ex();f.role.onchange=ex;
+ f.onsubmit=e=>{e.preventDefault();const g=n=>(f[n]?f[n].value.trim():''),r=g('role');const rules=[['nama',!g('nama'),'Wajib diisi'],['email',!/^\S+@\S+\.\S+$/.test(g('email')),'Format email tidak valid'],['password',g('password').length<6,'Minimal 6 karakter']];
+  if(r=='sekolah')rules.push(['sn',!g('sn'),'Wajib diisi'],['npsn',!/^\d{8}$/.test(g('npsn')),'NPSN harus 8 digit'],['al',!g('al'),'Wajib diisi']);if(r=='siswa')rules.push(['nisn',!/^\d{10}$/.test(g('nisn')),'NISN harus 10 digit']);
+  let ok=true;rules.forEach(x=>{const el=f[x[0]].closest('label').querySelector('.er');el.textContent=x[1]?x[2]:'';if(x[1])ok=false});if(!ok)return;
+  if(DB.users.some(u=>u.email.toLowerCase()==g('email').toLowerCase()))return toast('Email sudah terdaftar','err');
+  const u={id:uid(),nama:g('nama'),email:g('email'),password:g('password'),role:r};
+  if(r=='sekolah'){const s={id:uid(),nama:g('sn'),npsn:g('npsn'),alamat:g('al')};DB.schools.push(s);u.schoolId=s.id}
+  if(r=='siswa'){u.schoolId=g('sid');u.nisn=g('nisn')}
+  DB.users.push(u);save();ls.set(SK,u.id);toast('Registrasi berhasil');go('dashboard')}}
+
+/* ---------- Dashboard shell ---------- */
+const NAV={siswa:[['dashboard','🏠','Dashboard'],['menu','🍽️','Menu Makanan'],['pengiriman','🚚','Tracking Pengiriman']],
+ sekolah:[['dashboard','🏠','Dashboard'],['penerima','👩‍🎓','Data Penerima'],['laporan','📝','Laporan Masalah'],['menu','🍽️','Menu Makanan'],['pengiriman','🚚','Tracking Pengiriman']],
+ sppg:[['dashboard','🏠','Dashboard'],['sekolah','🏫','Data Sekolah'],['penerima','✅','Verifikasi Penerima'],['menu','🍽️','Kelola Menu'],['laporan','📝','Laporan Masuk'],['pengiriman','🚚','Kelola Pengiriman']]};
+const RL={siswa:'Siswa',sekolah:'Sekolah',sppg:'Petugas SPPG'};
+const shell=(u,p,body,title)=>`<div class="app"><aside class="side" id="sd"><div class="logo"><i>🥗</i>SIGIZI</div>${NAV[u.role].map(n=>`<a class="${n[0]==p?'on':''}" onclick="go('${n[0]}')">${n[1]} ${n[2]}</a>`).join('')}<div style="flex:1"></div><a onclick="logout()">🚪 Keluar</a></aside><main class="main"><div class="bar"><div class="row" style="align-items:center"><button class="btn g burger" onclick="$('#sd').classList.toggle('open')">☰</button><h2 style="margin:0">${title}</h2></div><div style="text-align:right"><b>${esc(u.nama)}</b><br><span class="bd b-g">${RL[u.role]}</span></div></div>${body}</main></div>`;
+const logout=()=>{ls.del(SK);toast('Anda telah keluar');go('beranda')};
+
+function dash(u){const sid=u.schoolId,R=DB.recipients,L=DB.reports,D=DB.deliveries;
+ if(u.role=='siswa'){const m=DB.menus.find(x=>x.tanggal==today())||DB.menus.filter(x=>x.tanggal>today()).sort((a,b)=>a.tanggal<b.tanggal?-1:1)[0];const dv=D.filter(x=>x.schoolId==sid).sort((a,b)=>a.tanggal<b.tanggal?1:-1)[0];
+  return `<div class="grid"><div class="card"><h3>Menu ${m&&m.tanggal==today()?'Hari Ini':'Berikutnya'}</h3>${m?menuCard(m,false):'<p>Belum ada menu.</p>'}</div><div class="card"><h3>Status Pengiriman</h3>${dv?`<p>${fd(dv.tanggal)}</p>${bdg(dv.status)}<p>Waktu: ${esc(dv.waktu)}</p>`:'<p>Belum ada pengiriman.</p>'}</div><div class="card"><h3>Akun Saya</h3><p>${esc(u.nama)}<br>NISN: ${esc(u.nisn)}<br>Sekolah: ${esc(sch(sid).nama)}<br>${esc(u.email)}</p></div></div><div class="card" style="margin-top:1rem"><h3>Tentang MBG</h3><p style="margin:0;color:var(--m)">Program Makan Bergizi Gratis memastikan siswa mendapat makanan sehat setiap hari sekolah. Pantau menu dan pengirimannya di sini.</p></div>`}
+ if(u.role=='sekolah'){const r=R.filter(x=>x.schoolId==sid),l=L.filter(x=>x.schoolId==sid),dv=D.filter(x=>x.schoolId==sid).sort((a,b)=>a.tanggal<b.tanggal?1:-1)[0],c=s=>r.filter(x=>x.status==s).length;
+  return `<div class="grid">${stat('Total penerima',r.length,'👩‍🎓')}${stat('Menunggu verifikasi',c('menunggu'),'⏳')}${stat('Disetujui',c('disetujui'),'✅')}${stat('Ditolak',c('ditolak'),'❌')}${stat('Laporan masuk',l.length,'📝')}${stat('Laporan diproses',l.filter(x=>x.status=='Sedang Diproses').length,'🔧')}</div><div class="card" style="margin-top:1rem"><h3>Pengiriman Terbaru</h3>${dv?`${fd(dv.tanggal)} · ${bdg(dv.status)} · ${esc(dv.waktu)}`:'Belum ada pengiriman.'}</div>`}
+ const sub=R.filter(x=>x.status!='draft');
+ return `<div class="grid">${stat('Sekolah terdaftar',DB.schools.length,'🏫')}${stat('Total data penerima',sub.length,'👩‍🎓')}${stat('Menunggu verifikasi',sub.filter(x=>x.status=='menunggu').length,'⏳')}${stat('Laporan masuk',L.length,'📝')}${stat('Laporan diproses',L.filter(x=>x.status=='Sedang Diproses').length,'🔧')}</div><div class="card" style="margin-top:1rem"><h3>Ringkasan Pengiriman Hari Ini</h3><div class="row">${DS.map(s=>`${bdg(s)} <b>${D.filter(x=>x.tanggal==today()&&x.status==s).length}</b>&nbsp;`).join('')}</div></div>`}
+
+/* ---------- Menu ---------- */
+const menuCard=(m,adm)=>`<div class="card"><div class="mi">${m.foto&&m.foto.startsWith('data:')?`<img src="${esc(m.foto)}" alt="">`:esc(m.foto||'🍱')}</div><span class="bd b-g">${fd(m.tanggal)}</span><h3 style="margin-top:.4rem">${esc(m.nama)}</h3><p style="color:var(--m)">${esc(m.deskripsi)}</p>${adm?`<div class="row"><button class="btn s" onclick="editMenu('${m.id}')">Edit</button><button class="btn s d" onclick="delMenu('${m.id}')">Hapus</button></div>`:''}</div>`;
+function pMenu(u){const adm=u.role=='sppg',ms=[...DB.menus].sort((a,b)=>a.tanggal<b.tanggal?1:-1);
+ return (adm?`<p><button class="btn" onclick="editMenu()">+ Tambah Menu</button></p>`:'')+`<div class="grid">${ms.map(m=>menuCard(m,adm)).join('')||'<p>Belum ada menu.</p>'}</div>`}
+const editMenu=id=>{const m=DB.menus.find(x=>x.id==id)||{tanggal:today(),foto:''};formM(id?'Edit Menu':'Tambah Menu',[{k:'tanggal',l:'Tanggal penyajian',t:'date',req:1},{k:'nama',l:'Nama makanan',req:1},{k:'deskripsi',l:'Deskripsi',t:'textarea',req:1},{k:'foto',l:'Foto makanan (maks. 300 KB)',t:'file'}],m,o=>{if(id)Object.assign(m,o);else DB.menus.push({id:uid(),...o});save();toast('Menu disimpan');render()})};
+const delMenu=id=>confirmM('Hapus menu ini?',()=>{DB.menus=DB.menus.filter(x=>x.id!=id);save();toast('Menu dihapus');render()});
+
+/* ---------- Penerima ---------- */
+let fl='semua';
+function pPenerima(u){const sk=u.role=='sekolah';let r=DB.recipients.filter(x=>sk?x.schoolId==u.schoolId:x.status!='draft');if(fl!='semua')r=r.filter(x=>x.status==fl);
+ const rows=r.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.nisn)}</td><td>${esc(x.kelas)}</td>${sk?'':`<td>${esc(sch(x.schoolId).nama)}</td>`}<td>${bdg(x.status)}</td><td class="w">${esc(x.alasan)}</td><td><div class="row">${sk?(x.status=='draft'||x.status=='ditolak'?`<button class="btn s" onclick="editRec('${x.id}')">Edit</button><button class="btn s" onclick="sendRec('${x.id}')">Kirim</button><button class="btn s d" onclick="delRec('${x.id}')">Hapus</button>`:''):(x.status=='menunggu'?`<button class="btn s" onclick="accRec('${x.id}')">ACC</button><button class="btn s d" onclick="rejRec('${x.id}')">Tolak</button>`:'')}</div></td></tr>`);
+ return `<div class="bar"><div class="row">${sk?`<button class="btn" onclick="editRec()">+ Tambah Siswa</button><button class="btn g" onclick="sendAll()">Kirim Semua Draft ke SPPG</button>`:''}</div><select style="width:auto" onchange="fl=this.value;render()">${['semua','draft','menunggu','disetujui','ditolak'].map(s=>`<option value="${s}"${s==fl?' selected':''}>${s=='semua'?'Semua status':lb[s]}</option>`).join('')}</select></div><div class="card">${tbl(['Nama','NISN','Kelas',...(sk?[]:['Sekolah']),'Status','Catatan','Aksi'],rows)}</div>`}
+const editRec=id=>{const x=DB.recipients.find(r=>r.id==id)||{};formM(id?'Edit Penerima':'Tambah Penerima',[{k:'nama',l:'Nama siswa',req:1},{k:'nisn',l:'NISN (10 digit)',req:1,re:/^\d{10}$/,m:'NISN harus 10 digit angka'},{k:'kelas',l:'Kelas (mis. 4A)',req:1}],x,o=>{if(id)Object.assign(x,o,{status:'draft',alasan:''});else DB.recipients.push({id:uid(),schoolId:sess().schoolId,status:'draft',alasan:'',...o});save();toast('Data penerima disimpan');render()})};
+const delRec=id=>confirmM('Hapus data penerima ini?',()=>{DB.recipients=DB.recipients.filter(x=>x.id!=id);save();toast('Data dihapus');render()});
+const sendRec=id=>{const x=DB.recipients.find(r=>r.id==id);x.status='menunggu';x.alasan='';save();toast('Data dikirim ke SPPG');render()};
+const sendAll=()=>{const d=DB.recipients.filter(x=>x.schoolId==sess().schoolId&&x.status=='draft');if(!d.length)return toast('Tidak ada data draft','err');confirmM(`Kirim ${d.length} data ke SPPG untuk diverifikasi?`,()=>{d.forEach(x=>x.status='menunggu');save();toast('Data dikirim ke SPPG');render()})};
+const accRec=id=>confirmM('Setujui data penerima ini?',()=>{DB.recipients.find(x=>x.id==id).status='disetujui';save();toast('Data disetujui');render()});
+const rejRec=id=>{const x=DB.recipients.find(r=>r.id==id);formM('Tolak Data Penerima',[{k:'alasan',l:'Alasan penolakan',t:'textarea',req:1}],{},o=>{x.status='ditolak';x.alasan=o.alasan;save();toast('Data ditolak');render()})};
+
+/* ---------- Laporan ---------- */
+function pLaporan(u){const sk=u.role=='sekolah',r=DB.reports.filter(x=>!sk||x.schoolId==u.schoolId).sort((a,b)=>a.tanggal<b.tanggal?1:-1);
+ return (sk?`<p><button class="btn" onclick="newRep()">+ Buat Laporan</button></p>`:'')+`<div class="card">${tbl(['Tanggal',...(sk?[]:['Sekolah']),'Kategori','Judul & Deskripsi','Bukti','Status','Tanggapan',...(sk?[]:['Aksi'])],r.map(x=>`<tr><td>${x.tanggal}</td>${sk?'':`<td>${esc(sch(x.schoolId).nama)}</td>`}<td>${esc(x.kategori)}</td><td class="w"><b>${esc(x.judul)}</b><br>${esc(x.deskripsi)}</td><td>${x.foto?`<img src="${esc(x.foto)}" alt="bukti" width="48">`:'-'}</td><td>${bdg(x.status)}</td><td class="w">${esc(x.tanggapan)||'-'}</td>${sk?'':`<td><button class="btn s" onclick="respRep('${x.id}')">Tanggapi</button></td>`}</tr>`))}</div>`}
+const newRep=()=>formM('Laporan Masalah',[{k:'kategori',l:'Kategori masalah',t:'select',o:opts(KAT)},{k:'judul',l:'Judul laporan',req:1},{k:'deskripsi',l:'Deskripsi',t:'textarea',req:1},{k:'tanggal',l:'Tanggal kejadian',t:'date',req:1},{k:'foto',l:'Bukti foto (opsional, maks. 300 KB)',t:'file'}],{tanggal:today()},o=>{DB.reports.push({id:uid(),schoolId:sess().schoolId,status:'Menunggu',tanggapan:'',...o});save();toast('Laporan terkirim ke SPPG');render()});
+const respRep=id=>{const x=DB.reports.find(r=>r.id==id);formM('Tanggapi Laporan',[{k:'status',l:'Status',t:'select',o:opts(RS)},{k:'tanggapan',l:'Tanggapan',t:'textarea',req:1}],x,o=>{Object.assign(x,o);save();toast('Laporan diperbarui');render()})};
+
+/* ---------- Pengiriman ---------- */
+function pKirim(u){const adm=u.role=='sppg';let r=[...DB.deliveries].filter(x=>adm||x.schoolId==u.schoolId).sort((a,b)=>a.tanggal<b.tanggal?1:-1);
+ return (adm?`<p><button class="btn" onclick="addDel()">+ Tambah Pengiriman</button></p>`:'')+`<div class="card">${tbl(['Tanggal','Sekolah tujuan','Waktu','Status',...(adm?['Ubah status']:[])],r.map(x=>`<tr><td>${x.tanggal}</td><td>${esc(sch(x.schoolId).nama)}</td><td>${esc(x.waktu)}</td><td>${bdg(x.status)}</td>${adm?`<td><div class="row"><select style="width:auto" onchange="setDel('${x.id}',this.value)">${DS.map(s=>`<option${s==x.status?' selected':''}>${s}</option>`).join('')}</select><button class="btn s d" onclick="delDel('${x.id}')">Hapus</button></div></td>`:''}</tr>`))}</div>`}
+const addDel=()=>formM('Tambah Pengiriman',[{k:'schoolId',l:'Sekolah tujuan',t:'select',o:DB.schools.map(s=>[s.id,s.nama])},{k:'tanggal',l:'Tanggal',t:'date',req:1}],{tanggal:today()},o=>{DB.deliveries.push({id:uid(),...o,status:DS[0],waktu:'-'});save();toast('Pengiriman ditambahkan');render()});
+const setDel=(id,s)=>{const x=DB.deliveries.find(d=>d.id==id);x.status=s;x.waktu=s==DS[0]?'-':new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':');save();toast('Status pengiriman diperbarui');render()};
+const delDel=id=>confirmM('Hapus data pengiriman ini?',()=>{DB.deliveries=DB.deliveries.filter(x=>x.id!=id);save();toast('Dihapus');render()});
+
+/* ---------- Data sekolah (SPPG) ---------- */
+function pSekolah(){return `<p><button class="btn" onclick="editSch()">+ Tambah Sekolah</button></p><div class="card">${tbl(['Nama sekolah','NPSN','Alamat','Penerima','Aksi'],DB.schools.map(s=>`<tr><td>${esc(s.nama)}</td><td>${esc(s.npsn)}</td><td class="w">${esc(s.alamat)}</td><td>${DB.recipients.filter(r=>r.schoolId==s.id&&r.status=='disetujui').length} disetujui / ${DB.recipients.filter(r=>r.schoolId==s.id&&r.status!='draft').length}</td><td><div class="row"><button class="btn s" onclick="editSch('${s.id}')">Edit</button><button class="btn s d" onclick="delSch('${s.id}')">Hapus</button></div></td></tr>`))}</div>`}
+const editSch=id=>{const s=DB.schools.find(x=>x.id==id)||{};formM(id?'Edit Sekolah':'Tambah Sekolah',[{k:'nama',l:'Nama sekolah',req:1},{k:'npsn',l:'NPSN (8 digit)',req:1,re:/^\d{8}$/,m:'NPSN harus 8 digit'},{k:'alamat',l:'Alamat',t:'textarea',req:1}],s,o=>{if(id)Object.assign(s,o);else DB.schools.push({id:uid(),...o});save();toast('Data sekolah disimpan');render()})};
+const delSch=id=>confirmM('Hapus sekolah ini beserta data penerima, laporan, dan pengirimannya?',()=>{DB.schools=DB.schools.filter(s=>s.id!=id);['recipients','reports','deliveries'].forEach(k=>DB[k]=DB[k].filter(x=>x.schoolId!=id));save();toast('Sekolah dihapus');render()});
+
+/* ---------- Router ---------- */
+const go=p=>{if(location.hash=='#'+p)render();else location.hash=p};
+const TT={dashboard:'Dashboard',menu:'Menu Makanan MBG',penerima:'Data Penerima MBG',laporan:'Laporan Masalah',pengiriman:'Tracking Pengiriman',sekolah:'Data Sekolah'};
+function render(){const p=location.hash.slice(1)||'beranda',u=sess(),A=$('#app');closeM();
+ if(!u){if(p=='login'){A.innerHTML=pLogin();bindLogin()}else if(p=='daftar'){A.innerHTML=pDaftar();bindDaftar()}else{A.innerHTML=pBeranda();if(p!='beranda')history.replaceState(null,'','#beranda')}return}
+ if(p=='beranda'||p=='login'||p=='daftar')return go('dashboard');
+ if(!NAV[u.role].some(n=>n[0]==p)){toast('Anda tidak memiliki akses ke halaman tersebut','err');return go('dashboard')}
+ const pg={dashboard:dash,menu:pMenu,penerima:pPenerima,laporan:pLaporan,pengiriman:pKirim,sekolah:pSekolah}[p];
+ A.innerHTML=shell(u,p,pg(u),TT[p]);window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
